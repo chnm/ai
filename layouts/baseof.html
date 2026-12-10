@@ -45,5 +45,24 @@
       <a href="https://historyarthistory.gmu.edu/"><img src="{{ "img/gmu-logo.png" | relURL }}" alt="George Mason University Department of History and Art History" width="900" height="251"></a>
     </div>
   </footer>
+  {{ if .IsPage }}
+  <dialog class="zoom" aria-label="Enlarged image"><img alt=""></dialog>
+  <script>
+  (() => {
+    const d = document.querySelector('dialog.zoom'), big = d.querySelector('img');
+    document.querySelectorAll('.prose img').forEach(img => {
+      if (img.closest('a')) return; // linked images keep their link
+      img.classList.add('zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
+      const open = () => { big.src = img.currentSrc || img.src; big.alt = img.alt; d.showModal(); };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    d.addEventListener('click', () => d.close()); // Esc closes it natively
+  })();
+  </script>
+  {{ end }}
 </body>
 </html>

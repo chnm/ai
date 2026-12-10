@@ -15,7 +15,7 @@ I am in the throes of a research project for a book on the politics around land,
 
 I wanted to see these lands, in part because one thing that's complicated about writing this regional history I'm working on is the quilted patchwork of public and private land ownership and management that happens on the grasslands. So I asked [Claude](https://code.claude.com/docs/en/overview): without any input from me, find the data and make this map. It took about fifteen minutes. 
 
-![Map of land subject to the Bankhead-Jones Farm Tenant Act of 1937](bankhead-jones-map.png)
+{{< figure src="bankhead-jones-map.png" alt=`Map of land subject to the Bankhead-Jones Farm Tenant Act of 1937` >}}
 
 [Here's the interactive version](https://jasonheppler.org/projects/bankhead/). This is the kind of thing I've been building for years---an interactive map of data to understand more clearly how something worked or influenced a place. A map of this nature would've taken me, at best, half a day: finding the data, doing any data formatting necessary for a web map, making the website, making the map filterable or interactive. Claude did everything with no input from me in fifteen minutes.[^1]
 
